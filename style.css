@@ -1,0 +1,73 @@
+/* =========================================================
+   Project: Bringing Web Pages to Life with CSS & JavaScript
+   Developer: Lourine Otieno
+   File: styles.css
+   Description: Combines transitions, keyframes, and JS-triggered animations
+   ========================================================= */
+
+/* ---------- PART 1: General Styling ---------- */
+body {
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  padding-top: 50px;
+  background-color: #f5f5f5;
+}
+
+/* Page header */
+h1 {
+  color: #3f3d56;
+  margin-bottom: 40px;
+}
+
+/* ---------- PART 1: CSS Transitions (Button Hover Effect) ---------- */
+#magicBtn {
+  background-color: #6c63ff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.4s ease, transform 0.3s ease;
+}
+
+/* Smooth hover change */
+#magicBtn:hover {
+  background-color: #3f3d56;
+  transform: scale(1.1);
+}
+
+/* ---------- PART 1: Continuous Animation (Spinning Box) ---------- */
+.box {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+  margin: 60px auto;
+  border-radius: 20px;
+  animation: spin 5s linear infinite;
+}
+
+/* Spinning animation keyframes */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- PART 3: CSS Animation Triggered by JavaScript ---------- */
+/* When JS adds the "bounce" class, the box will bounce */
+.bounce {
+  animation: bounceAnim 1s ease;
+}
+
+/* Bounce animation */
+@keyframes bounceAnim {
+  0%   { transform: translateY(0); }
+  30%  { transform: translateY(-40px); }
+  50%  { transform: translateY(0); }
+  70%  { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
